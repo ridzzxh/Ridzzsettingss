@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ridzz Settings - VIP Panel</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #0f0f0f, #1c1c1c);
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+    }
+    header {
+      margin-bottom: 20px;
+      position: relative;
+    }
+    header img {
+      width: 120px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: 26px;
+      font-weight: bold;
+      background: linear-gradient(90deg, #ffcc00, #ff0066);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    nav {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      text-align: right;
+    }
+    nav .menu {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+    nav button {
+      background: linear-gradient(90deg, #00ffcc, #0066ff);
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 5px;
+      transition: 0.3s;
+    }
+    nav button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 12px rgba(0, 255, 200, 0.6);
+    }
+    .panel {
+      background: rgba(0, 0, 0, 0.5);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      border-radius: 20px;
+      padding: 25px;
+      margin-bottom: 25px;
+      box-shadow: 0 0 20px rgba(255, 204, 0, 0.3);
+      animation: glow 3s infinite alternate;
+    }
+    @keyframes glow {
+      from { box-shadow: 0 0 15px rgba(255, 204, 0, 0.4); }
+      to { box-shadow: 0 0 35px rgba(255, 204, 0, 0.9); }
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      margin: 12px 0;
+      padding: 15px;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      background: linear-gradient(90deg, #ffcc00, #ff6600);
+      color: #000;
+      text-shadow: 0 0 8px rgba(255,255,255,0.6);
+    }
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(255, 204, 0, 0.9);
+    }
+    footer {
+      margin-top: 25px;
+      font-size: 13px;
+      color: #aaa;
+    }
+    .page { display: none; }
+    .page.active { display: block; }
+    .hidden { display: none; }
+
+    /* Pilihan Crosshair */
+    .crosshair-options {
+      margin-top: 10px;
+      display: none;
+      text-align: left;
+    }
+    .crosshair-options button {
+      margin: 5px;
+      padding: 8px 12px;
+      font-size: 14px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      background: #333;
+      color: #fff;
+    }
+    .crosshair-options button:hover { background: #555; }
+
+    /* Slider style */
+    .slider-container {
+      margin: 10px 0;
+    }
+    .slider-container label {
+      font-size: 13px;
+      color: #ccc;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .slider-container input {
+      width: 100%;
+    }
+
+    /* Overlay Crosshair */
+    #crosshairOverlay {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: red;
+      font-size: 40px;
+      font-weight: bold;
+      z-index: 9999;
+      display: none;
+      pointer-events: none;
+      text-shadow: 0 0 10px rgba(255,0,0,0.8);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="https://iili.io/KJAyd3x.jpg" alt="Free Fire Logo">
+    <h1>🔥 Ridzz Settings VIP 🔥</h1>
+    <nav>
+      <div class="menu">
+        <button onclick="showPage('dashboard')">Dashboard</button>
+        <button id="contactBtn" class="hidden" onclick="showPage('contact')">Contact Admin</button>
+        <div class="toggle-container">
+          <span id="toggleText" class="toggle-text">Selengkapnya</span>
+          <button id="toggleMenuBtn" onclick="toggleMenu()">></button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Halaman Dashboard -->
+  <div id="dashboard" class="page active">
+    <div class="panel">
+      <h2>🎮 Game Panel</h2>
+      <button class="btn" onclick="openFreeFire()">🚀 Buka Free Fire</button>
+      <button class="btn" onclick="openFreeFireMax()">🚀 Buka Free Fire MAX</button>
+    </div>
+
+    <div class="panel">
+      <h2>⚡ Fitur VIP</h2>
+      <button class="btn" onclick="toggleFeature(this,'✨ Anti Lag')">✨ Anti Lag</button>
+      <button class="btn" id="crosshairBtn" onclick="toggleCrosshairMenu()">🎯 Crosshair</button>
+      
+      <!-- Opsi Crosshair -->
+      <div id="crosshairOptions" class="crosshair-options">
+        <p><b>Pilih Bentuk:</b></p>
+        <button onclick="setCrosshair('+')">+</button>
+        <button onclick="setCrosshair('✖')">✖</button>
+        <button onclick="setCrosshair('●')">●</button>
+        <button onclick="setCrosshair('◇')">◇</button>
+
+        <div class="slider-container">
+          <label>Ukuran Crosshair</label>
+          <input type="range" id="sizeSlider" min="20" max="100" value="40" oninput="updateCrosshairSize(this.value)">
+        </div>
+
+        <div class="slider-container">
+          <label>Posisi Kiri ↔ Kanan</label>
+          <input type="range" id="xSlider" min="0" max="100" value="50" oninput="updateCrosshairPos()">
+        </div>
+
+        <div class="slider-container">
+          <label>Posisi Atas ↔ Bawah</label>
+          <input type="range" id="ySlider" min="0" max="100" value="50" oninput="updateCrosshairPos()">
+        </div>
+      </div>
+
+      <button class="btn" onclick="toggleFeature(this,'⚡ Smooth Mode')">⚡ Smooth Mode</button>
+      <button class="btn" onclick="toggleFeature(this,'🖐️ Pelicin Layar')">🖐️ Pelicin Layar</button>
+      <button class="btn" onclick="toggleFeature(this,'🌀 Easy Drag 20%')">🌀 Easy Drag 20%</button>
+      <button class="btn" onclick="toggleFeature(this,'🚀 Stabilizer on point')">🚀 Stabilizer on point</button>
+    </div>
+  </div>
+
+  <!-- Halaman Contact -->
+  <div id="contact" class="page">
+    <div class="panel">
+      <h2>📞 Contact Admin</h2>
+      <button class="btn" onclick="window.location.href='https://wa.me/6282221149370'">📱 Contact Admin 1</button>
+      <button class="btn" onclick="window.location.href='https://whatsapp.com/channel/0029Vb6HMroATRSkrQsRm11T'">📢 Saluran WA Admin</button>
+    </div>
+  </div>
+
+  <!-- Overlay Crosshair -->
+  <div id="crosshairOverlay">+</div>
+
+  <footer>
+    © 2025 Ridzz Settings | Tampilan VIP Panel
+  </footer>
+
+  <script>
+    function showPage(pageId) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(pageId).classList.add('active');
+    }
+    function toggleMenu() {
+      let contactBtn = document.getElementById("contactBtn");
+      let toggleBtn = document.getElementById("toggleMenuBtn");
+      let toggleText = document.getElementById("toggleText");
+      if (contactBtn.classList.contains("hidden")) {
+        contactBtn.classList.remove("hidden");
+        toggleBtn.innerText = "<";
+        toggleText.innerText = "Tutup";
+      } else {
+        contactBtn.classList.add("hidden");
+        toggleBtn.innerText = ">";
+        toggleText.innerText = "Selengkapnya";
+      }
+    }
+    function openFreeFire() {
+      window.location.href = "intent://com.dts.freefireth#Intent;scheme=package;package=com.dts.freefireth;end;";
+    }
+    function openFreeFireMax() {
+      window.location.href = "intent://com.dts.freefiremax#Intent;scheme=package;package=com.dts.freefiremax;end;";
+    }
+    function toggleFeature(btn, text) {
+      if (btn.classList.contains("active")) {
+        btn.classList.remove("active");
+        btn.innerText = text;
+        btn.style.background = "linear-gradient(90deg, #ffcc00, #ff6600)";
+        btn.style.color = "#000";
+      } else {
+        btn.classList.add("active");
+        btn.innerText = text + " ✅";
+        btn.style.background = "linear-gradient(90deg, #00ffcc, #0066ff)";
+        btn.style.color = "#fff";
+      }
+    }
+
+    // Crosshair
+    function toggleCrosshairMenu() {
+      let menu = document.getElementById("crosshairOptions");
+      menu.style.display = (menu.style.display === "block") ? "none" : "block";
+    }
+    function setCrosshair(shape) {
+      let overlay = document.getElementById("crosshairOverlay");
+      overlay.innerText = shape;
+      overlay.style.display = "block";
+    }
+    function updateCrosshairSize(size) {
+      let overlay = document.getElementById("crosshairOverlay");
+      overlay.style.fontSize = size + "px";
+    }
+    function updateCrosshairPos() {
+      let overlay = document.getElementById("crosshairOverlay");
+      let x = document.getElementById("xSlider").value;
+      let y = document.getElementById("ySlider").value;
+      overlay.style.left = x + "%";
+      overlay.style.top = y + "%";
+    }
+  </script>
+</body>
+</html>
